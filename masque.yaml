@@ -1,0 +1,34 @@
+warp-masque: &warp-masque
+  type: masque
+  sni: 4pda.to
+  private-key: MHcCAQEEICWZ/fyYF7OVMualpgeiLCdGt9R3hoHF+XyR8zYpa3JLoAoGCCqGSM49AwEHoUQDQgAE10gmO2CMY8Ea+MqoqO+u32YIcs3gCj/noqrNcBxey0SDPtXjliFlOdb+vLSD8otLBAodF59G2Lq+BhUbU5go9A==
+  public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
+  ip: 172.16.0.2
+  ipv6: 2606:4700:110:8c79:67d4:7fee:538b:69d5
+  udp: true
+  remote-dns-resolve: true
+  dns: [1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001]
+
+proxies:
+- name: "[WARP-MASQUE] QUIC"
+  <<: *warp-masque
+  server: 162.159.198.2
+  port: 443
+- name: "[WARP-MASQUE] H2"
+  <<: *warp-masque
+  server: 162.159.198.2
+  port: 443
+  network: h2
+
+proxy-groups:
+- name: Cloudflare
+  type: select
+  icon: https://www.vectorlogo.zone/logos/cloudflare/cloudflare-icon.svg
+  proxies:
+    - "[WARP-MASQUE] QUIC"
+    - "[WARP-MASQUE] H2"
+  url: 'http://speed.cloudflare.com/'
+  interval: 300
+
+rules:
+- MATCH,Cloudflare
