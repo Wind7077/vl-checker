@@ -1,18 +1,4 @@
 {
-  "log": {
-    "level": "info",
-    "timestamp": true
-  },
-  "inbounds": [
-    {
-      "type": "tun",
-      "tag": "tun-in",
-      "inet4_address": "172.19.0.1/30",
-      "auto_route": true,
-      "strict_route": true,
-      "stack": "system"
-    }
-  ],
   "outbounds": [
     {
       "type": "wireguard",
@@ -46,19 +32,6 @@
         }
       ],
       "detour": "warp-ipv4"
-    },
-    {
-      "type": "direct",
-      "tag": "direct"
     }
-  ],
-  "route": {
-    "rules": [
-      {
-        "inbound": "tun-in",
-        "outbound": "warp-nat64"
-      }
-    ],
-    "auto_detect_interface": true
-  }
+  ]
 }
