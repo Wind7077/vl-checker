@@ -1,0 +1,64 @@
+{
+  "log": {
+    "level": "info",
+    "timestamp": true
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "inet4_address": "172.19.0.1/30",
+      "auto_route": true,
+      "strict_route": true,
+      "stack": "system"
+    }
+  ],
+  "outbounds": [
+    {
+      "type": "wireguard",
+      "tag": "warp-ipv4",
+      "mtu": 1500,
+      "address": ["172.16.0.2/32"],
+      "private_key": "mOLJfzyv2ktlVk4Ze87T7Vjvd1SSS23btI+rCna2iWA=",
+      "peers": [
+        {
+          "address": "188.114.97.123",
+          "port": 1701,
+          "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+          "allowed_ips": ["0.0.0.0/0"],
+          "persistent_keepalive_interval": 25
+        }
+      ]
+    },
+    {
+      "type": "wireguard",
+      "tag": "warp-nat64",
+      "mtu": 1500,
+      "address": ["172.16.0.2/32"],
+      "private_key": "mOLJfzyv2ktlVk4Ze87T7Vjvd1SSS23btI+rCna2iWA=",
+      "peers": [
+        {
+          "address": "2a01:4f9:c010:3f02:64::bc72:617b",
+          "port": 2408,
+          "public_key": "bmXOC+F1FxEMF9dyiK2H5/1SUtzH0JuVo51h2wPfgyo=",
+          "allowed_ips": ["0.0.0.0/0"],
+          "persistent_keepalive_interval": 25
+        }
+      ],
+      "detour": "warp-ipv4"
+    },
+    {
+      "type": "direct",
+      "tag": "direct"
+    }
+  ],
+  "route": {
+    "rules": [
+      {
+        "inbound": "tun-in",
+        "outbound": "warp-nat64"
+      }
+    ],
+    "auto_detect_interface": true
+  }
+}
